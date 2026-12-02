@@ -26,7 +26,7 @@ ez::Drive chassis(
     {-19, -10},     // Left Chassis Ports (negative port will reverse it!)
     {12, 1},  // Right Chassis Ports (negative port will reverse it!)
 
-    10,      // IMU Port (inertial)
+    21,      // IMU Port (inertial)
     2.75,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
     450);   // Wheel RPM = cartridge * (motor gear / wheel gear)*/
 
@@ -251,62 +251,104 @@ void ez_template_extras() {
  * operator control task will be stopped. Re-enabling the robot will restart the
  * task, not resume it from where it left off.
  */
+// void opcontrol() {
+//   // This is preference to what you like to drive on
+//   chassis.drive_brake_set(MOTOR_BRAKE_COAST);
+
+//   bool toggleLeft_running = false;
+//   bool toggleRight_running = false;
+
+//   while (true) {
+//     // Gives you some extras to make EZ-Template ezier
+//     // add macros
+//     ez_template_extras();
+//     pros::Task ptb(printToBrain);
+
+//     chassis.opcontrol_tank();  // Tank control
+//       // chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
+//     // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
+//     // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
+//     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
+    
+//     if (master.get_digital(DIGITAL_R2)) {
+//       bool liftVar = true;
+//       lift.move(127);
+//     } 
+//     else if (master.get_digital(DIGITAL_R1)) {
+//       bool liftVar = true;
+//       lift.move(-127);
+//     } 
+//     else if (master.get_digital(DIGITAL_A)){
+//       bool liftVar = true;
+//       lift.move_absolute(1200, 70);
+//     }
+//     else {
+//       bool liftVar = false;
+//       lift.set_brake_mode(MOTOR_BRAKE_HOLD);
+//       lift.brake();
+//       /*pulse_up();
+//       lift.brake();*/
+
+//       // FIX LATER
+
+//     }
+
+//     // if (master.get_digital(DIGITAL_L1)) {
+//     //   toggleLeft.move(-127);
+//     //   toggleRight.move(127);
+//     // }  
+//     // else {
+//     //   toggleLeft.set_brake_mode(MOTOR_BRAKE_BRAKE);
+//     //   toggleRight.set_brake_mode(MOTOR_BRAKE_BRAKE);
+//     //   toggleLeft.brake();
+//     //   toggleRight.brake();
+
+//     //   //FIX THIS
+//     // }
+
+//     if (master.get_digital(DIGITAL_A)){
+//       claw.move(127);
+//     }
+//     else if (master.get_digital(DIGITAL_X)){
+//       claw.move(-127);
+//     }
+//     else{
+//       claw.set_brake_mode(MOTOR_BRAKE_HOLD);
+//       claw.brake();
+//     }
+
+//     // claw.button_toggle(master.get_digital(DIGITAL_L2));
+    
+//     // doinker.button_toggle(master.get_digital(DIGITAL_UP));
+
+//     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
+//   }
+// }
+
+// void opcontrol() {
+//     while (true) {
+//         chassis.opcontrol_tank();
+//         pros::delay(10);
+//     }
+// }
+
 void opcontrol() {
-  // This is preference to what you like to drive on
-  chassis.drive_brake_set(MOTOR_BRAKE_COAST);
-
-  bool toggleLeft_running = false;
-  bool toggleRight_running = false;
-
-  while (true) {
-    // Gives you some extras to make EZ-Template ezier
-    // add macros
-    ez_template_extras();
     pros::Task ptb(printToBrain);
 
-    chassis.opcontrol_tank();  // Tank control
-      chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
-    // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
-    // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
-    // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
-    
-    if (master.get_digital(DIGITAL_R2)) {
-      bool liftVar = true;
-      lift.move(127);
-    } 
-    else if (master.get_digital(DIGITAL_R1)) {
-      bool liftVar = true;
-      lift.move(-127);
-    } 
-    else if (master.get_digital(DIGITAL_A)){
-      bool liftVar = true;
-      lift.move_absolute(1200, 70);
-    }
-    else {
-      bool liftVar = false;
-      lift.set_brake_mode(MOTOR_BRAKE_HOLD);
-      lift.brake();
-      /*pulse_up();
-      lift.brake();*/
+    while (true) {
+        chassis.opcontrol_tank();
 
-      // FIX LATER
+        if (master.get_digital(DIGITAL_R2)) {
+            lift.move(127);
+        }
+        else if (master.get_digital(DIGITAL_R1)) {
+            lift.move(-127);
+        }
+        else {
+            lift.brake();
+        }
 
-    }
-
-    // if (master.get_digital(DIGITAL_L1)) {
-    //   toggleLeft.move(-127);
-    //   toggleRight.move(127);
-    // }  
-    // else {
-    //   toggleLeft.set_brake_mode(MOTOR_BRAKE_BRAKE);
-    //   toggleRight.set_brake_mode(MOTOR_BRAKE_BRAKE);
-    //   toggleLeft.brake();
-    //   toggleRight.brake();
-
-    //   //FIX THIS
-    // }
-
-    if (master.get_digital(DIGITAL_A)){
+        if (master.get_digital(DIGITAL_A)){
       claw.move(127);
     }
     else if (master.get_digital(DIGITAL_X)){
@@ -316,11 +358,8 @@ void opcontrol() {
       claw.set_brake_mode(MOTOR_BRAKE_HOLD);
       claw.brake();
     }
+        
 
-    // claw.button_toggle(master.get_digital(DIGITAL_L2));
-    
-    // doinker.button_toggle(master.get_digital(DIGITAL_UP));
-
-    pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
-  }
+        pros::delay(10);
+    }
 }
