@@ -334,9 +334,11 @@ void ez_template_extras() {
 
 void opcontrol() {
     pros::Task ptb(printToBrain);
+    chassis.drive_brake_set(MOTOR_BRAKE_COAST);
 
     while (true) {
-        chassis.opcontrol_tank();
+         chassis.opcontrol_tank();  // Tank control
+      chassis.opcontrol_arcade_standard(ez::SPLIT);
 
         if (master.get_digital(DIGITAL_R2)) {
             lift.move(127);
@@ -348,8 +350,8 @@ void opcontrol() {
             lift.brake();
         }
 
-        if (master.get_digital(DIGITAL_A)){
-      claw.move(127);
+    if (master.get_digital(DIGITAL_A)){
+    claw.move(127);
     }
     else if (master.get_digital(DIGITAL_X)){
       claw.move(-127);
@@ -358,8 +360,6 @@ void opcontrol() {
       claw.set_brake_mode(MOTOR_BRAKE_HOLD);
       claw.brake();
     }
-        
-
-        pros::delay(10);
+      pros::delay(ez::util::DELAY_TIME);
     }
 }

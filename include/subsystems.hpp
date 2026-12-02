@@ -11,3 +11,7 @@ extern Drive chassis;
 // inline pros::adi::DigitalIn limit_switch('A');
 
 inline pros::MotorGroup claw({13, 18});
+/*
+inline pros::Motor toggleLeft(6);
+inline pros::Motor toggleRight(5);
+*/
